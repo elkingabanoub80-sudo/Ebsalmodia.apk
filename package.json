@@ -1,0 +1,17 @@
+{
+  "name": "ebsalmodia-android",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@fontsource/amiri": "^5.0.0",
+    "@fontsource/cairo": "^5.0.0",
+    "@fontsource/noto-naskh-arabic": "^5.0.0",
+    "@fontsource/scheherazade-new": "^5.0.0"
+  }
+}

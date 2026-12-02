@@ -1,0 +1,33 @@
+name: Build Android APK
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm install
+      - run: node tools/fetch-fonts.js
+      - name: Add Android platform
+        run: npx cap add android
+      - name: Patch (icons, fullscreen, black background)
+        run: bash tools/android-patch.sh
+      - run: npx cap sync android
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Rename
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ebsalmodia.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Ebsalmodia-APK, path: Ebsalmodia.apk }
+      - name: Publish to release "latest"
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "آخر نسخة" --notes "أحدث ملفات البناء"
+          gh release upload latest Ebsalmodia.apk --clobber
